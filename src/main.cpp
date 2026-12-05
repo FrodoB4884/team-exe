@@ -100,7 +100,6 @@ void opcontrol() {
 			cascade_motors.move_velocity(0);
 		}
 
-		// Arcade control scheme
 		pros::delay(20);  // Run for 20 ms then update
 	}
 }
