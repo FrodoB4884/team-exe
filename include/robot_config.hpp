@@ -14,6 +14,10 @@ extern pros::MotorGroup right_motors;
 extern lemlib::Drivetrain drivetrain;
 
 extern pros::MotorGroup cascade_motors;
+extern pros::Motor intake_motor;
+extern pros::Motor roller_motor;
+extern pros::Motor pivot_motor;
+extern pros::Motor toggle_motor;
 
 extern pros::Imu imu;
 extern pros::Rotation horizontal_rotation_sensor;
