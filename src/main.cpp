@@ -2,12 +2,7 @@
 #include "robot_config.hpp"
 #include "robodash/api.h"
 
-/**
- * A callback function for LLEMU's center button.
- *
- * When this callback is fired, it will toggle line 2 of the LCD text between
- * "I was pressed!" and nothing.
- */
+// callback function for center button
 void on_center_button() {
 	static bool pressed = false;
 	pressed = !pressed;
@@ -18,12 +13,7 @@ void on_center_button() {
 	}
 }
 
-/**
- * Runs initialization code. This occurs as soon as the program is started.
- *
- * All other competition modes are blocked by initialize; it is recommended
- * to keep execution time for this mode under a few seconds.
- */
+// Initialize function that runs when the robot is turned on, keep short since it is blocking
 void initialize() {
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate(); // calibrate sensors
@@ -40,45 +30,40 @@ void initialize() {
     });
 }
 
-/**
- * Runs while the robot is in the disabled state of Field Management System or
- * the VEX Competition Switch, following either autonomous or opcontrol. When
- * the robot is enabled, this task will exit.
- */
+
+// Function that runs when the robot is disabled by field control
+// Can be used for calibration or resets, no movement
 void disabled() {}
 
-/**
- * Runs after initialize(), and before autonomous when connected to the Field
- * Management System or the VEX Competition Switch. This is intended for
- * competition-specific initialization routines, such as an autonomous selector
- * on the LCD.
- *
- * This task will exit when the robot is enabled and autonomous or opcontrol
- * starts.
- */
+// Function that runs after initialize(), and before autonomous when connected to the Field
+// Can be used for competition-specific initialization routines, such as an autonomous selector on the LCD
 void competition_initialize() {}
 
 // get a path used for pure pursuit
 // this needs to be put outside a function
 ASSET(auton_example); // '.' replaced with "_" to make c++ happy
 
+// Autonomous routine functions, called when the autonomous period starts
 void auton_1() {}
 
 void auton_2() {}
 
 void auton_3() {}
 
+// Create a selector for autonomous routines
 rd::Selector selector({
     {"Auton 1", auton_1},
     {"Auton 2", auton_2},
     {"Auton 3", auton_3},
 });
 
+// Autonomous function that runs when the autonomous period starts
 void autonomous() {
     //chassis.setPose(0,0,0); // the robot now thinks that its at (0,0) with heading of 0 degrees
     selector.run_auton();
 }
 
+// Operator control function that runs when the driver control period starts
 void opcontrol() {
     // loop forever
     while (true) {
@@ -86,12 +71,15 @@ void opcontrol() {
         int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
-        // move the robot
+        // move the robot with arcade drive
         chassis.arcade(leftY, rightX);
+
+        // print the status of the emulated screen LCDs
 		pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
 		                 (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1,
-		                 (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0);  // Prints status of the emulated screen LCDs
+		                 (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0); 
 
+        // Basic control of the cascade motors using L1 and L2 buttons
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
 			cascade_motors.move_velocity(200);
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {

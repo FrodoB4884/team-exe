@@ -8,10 +8,10 @@ pros::MotorGroup right_motors({3, -4}, pros::MotorGearset::blue);
 lemlib::Drivetrain drivetrain(&left_motors, &right_motors, 10, lemlib::Omniwheel::NEW_325, 360, 2); // need to change these values to match the robot
 
 pros::MotorGroup cascade_motors({5, 6}, pros::MotorGearset::green);
-pros::Motor intake_motor(7, pros::MotorGearset::green);
-pros::Motor roller_motor(8, pros::MotorGearset::green);
-pros::Motor pivot_motor(9, pros::MotorGearset::red);
-pros::Motor toggle_motor(10, pros::MotorGearset::green);
+pros::Motor intake_motor(7, pros::MotorGearset::green); 
+pros::Motor roller_motor(8, pros::MotorGearset::green); // for banshee intake and outake
+pros::Motor pivot_motor(9, pros::MotorGearset::red); // for banshee wrist
+pros::Motor toggle_motor(10, pros::MotorGearset::green); // for wall toggles
 
 pros::Imu imu(11);
 pros::Rotation horizontal_rotation_sensor(-12); // may need to change negation depending on how the sensor is mounted
